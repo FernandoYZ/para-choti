@@ -7,6 +7,9 @@ export const config = {
   herName: 'Mi amor',
   signature: 'Tu enamorado',
 
+  // Her new age: number of candles on the cake and the big number in the finale.
+  age: 19,
+
   // Unlock code (digits only). Example: the day you met as DDMM.
   pin: '1912',
   pinHint: 'Pista: el día más especial del año (DDMM)',
@@ -63,7 +66,7 @@ export const config = {
     micButton: 'Activar micrófono y soplar',
     listening: 'Te escucho… ¡sopla fuerte!',
     tapFallback: 'Si el micrófono no funciona, toca las velas',
-    happy: (name) => `¡Feliz cumpleaños, ${name}!`,
+    happy: (name, age) => `¡Feliz cumpleaños número ${age}, ${name}!`,
   },
 
   letter: {

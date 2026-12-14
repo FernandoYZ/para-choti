@@ -4,9 +4,10 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { createStage, attachSpin } from '../lib/three-stage.js';
 import { rms, createBlowDetector } from '../lib/blow.js';
 import { confetti, heartBurst, nextButton } from '../lib/fx.js';
+import { candleLayout } from '../lib/candles.js';
 
 const MODEL_URL = `${import.meta.env.BASE_URL}models/cake.glb`;
-const PUT_OUT_EVERY_MS = 140; // a sustained blow puts out one candle per interval
+const PUT_OUT_EVERY_MS = 90; // a sustained blow puts out one candle per interval (19 in ~1.7 s)
 const TAP_FALLBACK_AFTER_MS = 8000;
 
 function radialTexture(THREE, rgb, alpha = 0.9) {
@@ -64,7 +65,7 @@ export async function mount(el, { config, music, next }) {
     // keep the whole cake in frame on narrow portrait screens
     const halfTan = Math.tan((camera.fov * Math.PI) / 360) * (w / h);
     camera.position.z = Math.max(5, 1.5 / halfTan);
-    camera.position.y = camera.position.z * 0.22;
+    camera.position.y = camera.position.z * 0.34; // a bit from above, to show all candles
     camera.lookAt(0, -0.2, 0);
   });
 
@@ -84,47 +85,19 @@ export async function mount(el, { config, music, next }) {
       const fitted = new THREE.Box3().setFromObject(model);
       const center = fitted.getCenter(new THREE.Vector3());
       model.position.set(-center.x, -fitted.min.y, -center.z);
+      model.updateMatrixWorld(true);
+
+      // Measure the model's own candles (in cake-local space, before the cake
+      // starts spinning), hide them, and plant one procedural candle per year.
+      const waxBoxes = [];
+      model.traverse((o) => {
+        if (!o.isMesh || !/wax|wick|fire/i.test(o.name)) return;
+        if (/wax/i.test(o.name)) waxBoxes.push(new THREE.Box3().setFromObject(o));
+        o.visible = false;
+      });
       cake.add(model);
       cake.position.y = -0.9;
-      cake.updateMatrixWorld(true);
-
-      // Replace the model's static fire cones with our own animated flames.
-      const fires = [];
-      model.traverse((o) => {
-        if (o.isMesh && /fire/i.test(o.name)) fires.push(o);
-      });
-      const flameGeo = new THREE.SphereGeometry(0.045, 12, 10);
-      flameGeo.scale(1, 1.8, 1);
-      // toneMapped:false keeps the flames saturated instead of washed out by ACES
-      const flameMat = new THREE.MeshBasicMaterial({ color: '#ff8a1f', toneMapped: false });
-      const coreMat = new THREE.MeshBasicMaterial({ color: '#fff2a8', toneMapped: false });
-      const glowMat = new THREE.SpriteMaterial({
-        map: glowTex,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        toneMapped: false,
-      });
-      for (const fire of fires) {
-        const world = new THREE.Box3().setFromObject(fire).getCenter(new THREE.Vector3());
-        fire.visible = false;
-        const flame = new THREE.Group();
-        flame.add(new THREE.Mesh(flameGeo, flameMat));
-        const core = new THREE.Mesh(flameGeo, coreMat);
-        core.scale.setScalar(0.5);
-        core.position.y = -0.02;
-        flame.add(core);
-        const glow = new THREE.Sprite(glowMat);
-        glow.scale.setScalar(0.32);
-        flame.add(glow);
-        cake.worldToLocal(world);
-        flame.position.copy(world);
-        cake.add(flame);
-        flames.push({ group: flame, lit: true, fade: 1, seed: Math.random() * 10 });
-      }
-      if (flames.length) {
-        const avg = flames.reduce((v, f) => v.add(f.group.position), new THREE.Vector3()).divideScalar(flames.length);
-        candleLight.position.copy(cake.localToWorld(avg)).add(new THREE.Vector3(0, 0.4, 0.3));
-      }
+      buildCandles(waxBoxes, fitted);
     } catch (err) {
       console.error('Cake model failed to load', err);
       const loading = host.querySelector('.loading');
@@ -132,6 +105,71 @@ export async function mount(el, { config, music, next }) {
     }
   };
   loadModel();
+
+  /* ── 19 candles (one per year) ──────────── */
+  function buildCandles(waxBoxes, cakeBox) {
+    const avg = (fn) => waxBoxes.reduce((sum, b) => sum + fn(b), 0) / Math.max(1, waxBoxes.length);
+    const size = (b) => b.getSize(new THREE.Vector3());
+    const ctr = (b) => b.getCenter(new THREE.Vector3());
+    // Fallbacks keep the scene usable if the model ever changes.
+    const height = waxBoxes.length ? avg((b) => size(b).y) : 0.35;
+    const radius = (waxBoxes.length ? avg((b) => size(b).x / 2) : 0.04) * 0.7;
+    const baseY = waxBoxes.length ? avg((b) => b.min.y) : cakeBox.max.y;
+    const cx = waxBoxes.length ? avg((b) => ctr(b).x) : 0;
+    const cz = waxBoxes.length ? avg((b) => ctr(b).z) : 0;
+    // The model's 8 candles sit in a small cluster; 19 need the whole top tier.
+    const cakeWidth = cakeBox.max.x - cakeBox.min.x;
+    const original = waxBoxes.length
+      ? Math.max(...waxBoxes.map((b) => Math.hypot(ctr(b).x - cx, ctr(b).z - cz)))
+      : 0;
+    const spread = Math.max(original, cakeWidth * 0.25);
+
+    const waxGeo = new THREE.CylinderGeometry(radius, radius, 1, 14);
+    waxGeo.translate(0, 0.5, 0); // origin at the base, scaled per candle in Y
+    const wickGeo = new THREE.CylinderGeometry(radius * 0.14, radius * 0.14, height * 0.12, 6);
+    const waxColors = ['#f9a8d4', '#c4b5fd', '#fde68a', '#fbcfe8', '#a5f3fc'];
+    const waxMats = waxColors.map((color) => new THREE.MeshStandardMaterial({ color, roughness: 0.45 }));
+    const wickMat = new THREE.MeshStandardMaterial({ color: '#2b2118' });
+
+    const flameGeo = new THREE.SphereGeometry(radius * 0.8, 12, 10);
+    flameGeo.scale(1, 1.8, 1);
+    // toneMapped:false keeps the flames saturated instead of washed out by ACES
+    const flameMat = new THREE.MeshBasicMaterial({ color: '#ff8a1f', toneMapped: false });
+    const coreMat = new THREE.MeshBasicMaterial({ color: '#fff2a8', toneMapped: false });
+    const glowMat = new THREE.SpriteMaterial({
+      map: glowTex,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false,
+    });
+
+    candleLayout(config.age, spread).forEach((p, i) => {
+      const h = height * (0.88 + ((i * 37) % 10) / 40); // small, deterministic height variety
+      const x = cx + p.x;
+      const z = cz + p.z;
+      const wax = new THREE.Mesh(waxGeo, waxMats[i % waxMats.length]);
+      wax.scale.y = h;
+      wax.position.set(x, baseY, z);
+      const wick = new THREE.Mesh(wickGeo, wickMat);
+      wick.position.set(x, baseY + h + height * 0.05, z);
+      cake.add(wax, wick);
+
+      const flame = new THREE.Group();
+      flame.add(new THREE.Mesh(flameGeo, flameMat));
+      const core = new THREE.Mesh(flameGeo, coreMat);
+      core.scale.setScalar(0.5);
+      core.position.y = -radius * 0.4;
+      flame.add(core);
+      const glow = new THREE.Sprite(glowMat);
+      glow.scale.setScalar(radius * 4.5);
+      flame.add(glow);
+      flame.position.set(x, baseY + h + height * 0.12 + radius * 1.4, z);
+      cake.add(flame);
+      flames.push({ group: flame, lit: true, fade: 1, seed: Math.random() * 10 });
+    });
+
+    candleLight.position.set(cx, cake.position.y + baseY + height * 1.6, cz + 0.3);
+  }
 
   /* ── candles ───────────────────────────── */
   const litCount = () => flames.filter((f) => f.lit).length;
@@ -168,7 +206,7 @@ export async function mount(el, { config, music, next }) {
     confetti();
     heartBurst(window.innerWidth / 2, window.innerHeight * 0.4, 20);
     const stack = el.querySelector('.stack');
-    stack.innerHTML = `<p class="script happy">${C.happy(config.herName)}</p>`;
+    stack.innerHTML = `<p class="script happy">${C.happy(config.herName, config.age)}</p>`;
     setTimeout(() => stack.append(nextButton(config.ui.next, next)), 1800);
   }
 
