@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Para ti 💗',
-        short_name: 'Para ti',
-        description: 'Un regalo de cumpleaños',
+        name: 'Para Choti 💗',
+        short_name: 'Para Choti',
+        description: 'Un regalo de cumpleaños para Charlotte',
         lang: 'es',
         start_url: './',
         scope: './',

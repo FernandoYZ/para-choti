@@ -5,20 +5,21 @@ import { createLoop, fitCanvas, prefersReducedMotion } from '../lib/perf.js';
 import { heartBurst } from '../lib/fx.js';
 
 const PARTICLES = 900;
-const FORM_AGE_AT = 0.4; // seconds
-const FORM_HEART_AT = 4.2;
-const SHOW_COUPONS_AT = 7.5;
+const FORM_AGE_AT = 0.4; // seconds: "19"
+const FORM_NAME_AT = 3.2; // her nickname in script
+const FORM_HEART_AT = 6.2; // beating heart
+const SHOW_COUPONS_AT = 9.5;
 
 /** Samples filled pixels of `text` drawn big, centered at (cx, cy). */
-function textTargets(text, cx, cy, size) {
+function textTargets(text, cx, cy, size, font = '600 SIZEpx Playfair, Georgia, serif') {
   const c = document.createElement('canvas');
-  c.width = Math.ceil(size * 1.6);
+  c.width = Math.ceil(size * Math.max(1.6, text.length * 0.75));
   c.height = Math.ceil(size * 1.1);
   const g = c.getContext('2d');
   g.fillStyle = '#fff';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.font = `600 ${size}px Playfair, Georgia, serif`;
+  g.font = font.replace('SIZE', size);
   g.fillText(text, c.width / 2, c.height / 2);
   const { data } = g.getImageData(0, 0, c.width, c.height);
   const pts = [];
@@ -69,7 +70,10 @@ export async function mount(el, { config, music, goTo }) {
     </section>`;
 
   // The age is drawn with the title font: make sure it is loaded first.
-  await document.fonts?.load('600 100px Playfair').catch(() => {});
+  await Promise.all([
+    document.fonts?.load('600 100px Playfair'),
+    document.fonts?.load('100px Vibes'),
+  ]).catch(() => {});
 
   const canvas = el.querySelector('canvas');
   const ctx = canvas.getContext('2d');
@@ -78,6 +82,7 @@ export async function mount(el, { config, music, goTo }) {
   let W = 0;
   let H = 0;
   let ageTargets = [];
+  let nameTargets = [];
   let heartPts = [];
   let heartCenter = { x: 0, y: 0 };
 
@@ -102,8 +107,12 @@ export async function mount(el, { config, music, goTo }) {
     const size = Math.min(W * 0.75, H * 0.32);
     heartCenter = { x: W / 2, y: H * (heartRaised ? 0.29 : 0.37) };
     ageTargets = textTargets(String(config.age), W / 2, H * 0.4, size);
+    // the nickname in the script font, sized to fit the width
+    const nameSize = Math.min(H * 0.2, (W * 0.95) / Math.max(2, config.herName.length * 0.5));
+    nameTargets = textTargets(config.herName, W / 2, H * 0.4, nameSize, 'SIZEpx Vibes, cursive');
     heartPts = heartTargets(PARTICLES, heartCenter.x, heartCenter.y, Math.min(W, H) * (heartRaised ? 0.015 : 0.017));
     if (phase === 'age') aim(ageTargets);
+    if (phase === 'name') aim(nameTargets);
     if (phase === 'heart') aim(heartPts);
   };
   layout();
@@ -131,6 +140,7 @@ export async function mount(el, { config, music, goTo }) {
   const timers = [
     setTimeout(() => { phase = 'age'; aim(ageTargets); }, FORM_AGE_AT * 1000),
     setTimeout(() => show(0), 1400),
+    setTimeout(() => { phase = 'name'; aim(nameTargets); music.chime(); }, FORM_NAME_AT * 1000),
     setTimeout(() => {
       phase = 'heart';
       aim(heartPts);

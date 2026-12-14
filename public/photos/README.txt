@@ -1,9 +1,10 @@
-Put your photos here as 1.jpg, 2.jpg, 3.jpg, 4.jpg, 5.jpg
-(or change the paths in src/config.js).
+These are the photos of the memory cards: 1.webp ... 5.webp
+(paths set in src/config.js -> memories.items[].photo).
 
-Keep them light so the site stays fast on the phone:
-  - portrait, about 1080 px wide
-  - JPG quality ~80 or WebP (each file ideally under 300 KB)
-  - free tool: https://squoosh.app
+They ship with themed illustrations. To use real photos, replace each file
+with a WEBP of the same name:
+  - portrait 4:5, about 1080 x 1350 px
+  - quality ~80, ideally under 300 KB each
+  - free tool: https://squoosh.app (choose WebP)
 
 If a photo is missing, a pink placeholder is shown instead.

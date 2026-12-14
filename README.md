@@ -1,4 +1,6 @@
-# Birthday gift 💗
+# Para Choti 💗
+
+A birthday gift for Charlotte ("Choti") on her 19th birthday.
 
 A mobile-first birthday experience in seven steps, installable as a PWA:
 
@@ -8,7 +10,7 @@ A mobile-first birthday experience in seven steps, installable as a PWA:
 4. **Rose** — a 3D rose blooms on screen; she can spin it with a finger.
 5. **Cake** — one candle per year (`age` in the config); she blows into the microphone and they go out.
 6. **Letter** — press and hold to open the envelope; the letter unfolds.
-7. **Finale** — light particles form her age, then a beating heart with fireworks (tap the sky
+7. **Finale** — light particles form her age, then her nickname, then a beating heart with fireworks (tap the sky
    to launch more). Then three birthday coupons she flips and screenshots to redeem in real life.
 
 Built with Vite + vanilla JS. three.js is loaded only for the rose and the cake.
@@ -19,8 +21,9 @@ First load is ~8 KB of JS (gzip); the 3D chunk (~178 KB gzip) is prefetched in t
 Everything personal lives in **`src/config.js`**: her name, your signature, PIN and hint,
 her age, the date you started dating, garden notes, memories, the letter and the finale coupons.
 
-- **Photos:** `public/photos/1.jpg` … `5.jpg` (see `public/photos/README.txt`).
-  Keep each under ~300 KB (portrait, ~1080 px wide). https://squoosh.app works well.
+- **Photos:** `public/photos/1.webp` … `5.webp` (see `public/photos/README.txt`).
+  They ship with themed illustrations; replace them with real photos as WEBP,
+  portrait 4:5 (1080×1350), under ~300 KB each. https://squoosh.app exports WEBP.
 - **Song:** copy the mp3 to `public/music/so-high-school.mp3` (the name `songUrl` expects).
   If the file is missing, soft ambient music is generated in the browser instead.
 
@@ -48,7 +51,7 @@ the cake falls back to "tap the candles" there. Test the real blow on the Vercel
 Import the repository in Vercel; it detects Vite automatically (build `npm run build`, output `dist`).
 Vercel serves HTTPS, so the microphone and the PWA install prompt both work there.
 
-On her phone: open the link, then **Add to Home screen**. It installs as "Para ti" with the heart icon,
+On her phone: open the link, then **Add to Home screen**. It installs as "Para Choti" with the heart icon,
 opens full screen, and after the first visit works offline (the song, photos and cake model are precached).
 
 ## Performance notes (Galaxy S25)

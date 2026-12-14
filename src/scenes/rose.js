@@ -51,7 +51,11 @@ export async function mount(el, { config, next }) {
   // Warm the HTTP cache with the cake model (next scene) while the rose blooms.
   fetch(`${import.meta.env.BASE_URL}models/cake.glb`).catch(() => {});
 
-  scene.add(new THREE.HemisphereLight('#ffd6e0', '#200010', 1.1));
+  scene.add(new THREE.HemisphereLight('#ffd6e0', '#b0284c', 1.3));
+  // fill light from the camera side: the inside of the open bloom faces up, away from the key light
+  const fill = new THREE.DirectionalLight('#ffc2d1', 1.2);
+  fill.position.set(0, 4, 3);
+  scene.add(fill);
   const key = new THREE.DirectionalLight('#fff0f0', 2.2);
   key.position.set(2, 3, 2.5);
   const rim = new THREE.DirectionalLight('#ff4d6d', 2.5);
@@ -65,7 +69,10 @@ export async function mount(el, { config, next }) {
   const petalMat = new THREE.MeshPhysicalMaterial({
     vertexColors: true,
     roughness: 0.55,
-    sheen: 1,
+    sheen: 0.8,
+    // a little self-light, like sun through a petal: undersides never go pitch black
+    emissive: new THREE.Color('#5a0a1e'),
+    emissiveIntensity: 0.55,
     sheenRoughness: 0.35,
     sheenColor: new THREE.Color('#ff7a95'),
     side: THREE.DoubleSide,
@@ -75,7 +82,7 @@ export async function mount(el, { config, next }) {
   for (let i = 0; i < PETALS; i++) {
     const t = i / (PETALS - 1); // 0 = inner bud, 1 = outer petals
     const size = 0.28 + t * 0.55;
-    const geo = petalGeometry(THREE, size * 1.15, size, 0.9 - t * 0.4, 0.6 + t * 0.9, '#4a0010', t < 0.3 ? '#a3122f' : '#e0193f');
+    const geo = petalGeometry(THREE, size * 1.15, size, 0.9 - t * 0.4, 0.6 + t * 0.9, '#7a0c26', t < 0.3 ? '#c0173a' : '#e8234a');
     const mesh = new THREE.Mesh(geo, petalMat);
     const pivot = new THREE.Group();
     pivot.rotation.order = 'YXZ';
@@ -161,7 +168,14 @@ export async function mount(el, { config, next }) {
 
     if (bloom >= 1 && !shownNext) {
       shownNext = true;
-      el.append(nextButton(config.ui.next, next));
+      const btn = nextButton(config.ui.next, next);
+      if (config.rose.note) {
+        const note = Object.assign(document.createElement('p'), { className: 'rose__note', textContent: config.rose.note });
+        el.append(note);
+        btn.style.animationDelay = '1.2s'; // let her read the note first
+        btn.style.marginTop = '14px';
+      }
+      el.append(btn);
     }
   });
 

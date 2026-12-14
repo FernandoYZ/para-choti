@@ -1,4 +1,4 @@
-# birthday-gift
+# para-choti (formerly birthday-gift)
 Objective: one mobile-first birthday gift site combining the best moments of the sibling projects, smooth on a Galaxy S25.
 Branch: feat/birthday-gift · Delivery: ask-on-risk (local only, no remote) · Test runner: vitest
 
@@ -42,3 +42,5 @@ Branch: feat/birthday-gift · Delivery: ask-on-risk (local only, no remote) · T
 - L13 (2026-12-13): "¿Puedes agregar un efecto para que el inicio de la canción sea suave y luego esté en su volumen normal? así es más profesional"
 - L14: Song routed through a Web Audio GainNode (audio.volume is ignored on iOS): 3 s fade-in at start and on every loop, 2 s fade-out before looping, 0.5 s fades for mute and mic ducking. vitest 18/18 (RED observed first). Real Edge measurement: gain 0 -> 0.15 (1 s) -> 0.35 (2 s) -> 0.59 (3.2 s) -> 0.6, output RMS > 0.
 - L15 (2026-12-13): user screenshot showed the letter paragraphs missing and a black band. Causes: rise-in keyframe has only "from", so .paper p (opacity:0) animated to opacity 0; class "finale" in the letter collided with the finale scene background; .paper p overrode .script font size. Fixed with an explicit reveal keyframe, renamed letter__end, scoped greeting size; progress bar hidden while reading. Verified by real hold (CDP mouse press 1.5 s) at 384x832 and 1280x800: 9/9 texts opacity 1, 0 black blocks.
+- L16 (2026-12-14): "Bacan, mi novia se llama Charlotte, pero le digo Choti, puedes agregar más detalles, actualizar el nombre del proyecto en base a ello, por cierto, usa imágenes WEBP para cada tarjeta, ya más adelante voy a actualizar las imágenes pero al menos quisiera que se tenga algo"
+- L17: NICK/NAME constants in config (Choti everywhere, Charlotte in letter and finale headline); finale adds a nickname particle phase (19 -> Choti -> heart); rose shows "Charlotte significa libre" note; project renamed para-choti (package, manifest, title, README, folder). 5 themed 1080x1350 WEBP placeholders (89-125 KB) drawn with Edge canvas. Fixed during verification: crescent cut erased the sky, polaroid image had placeholder padding/gradient, rose petal undersides rendered black (pink ground light + emissive), stray Edge profile written into public/ (deleted before commit).

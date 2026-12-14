@@ -3,8 +3,13 @@
 //  Photos go in /public/photos (see public/photos/README.txt).
 // ─────────────────────────────────────────────────────────────
 
+// Her name lives here once; every text below uses these two.
+const NICK = 'Choti';
+const NAME = 'Charlotte';
+
 export const config = {
-  herName: 'Mi amor',
+  herName: NICK,
+  herFullName: NAME,
   signature: 'Tu enamorado',
 
   // Her new age: number of candles on the cake and the big number in the finale.
@@ -22,15 +27,17 @@ export const config = {
   songUrl: 'music/so-high-school.mp3',
 
   lock: {
-    title: 'Hay algo para ti',
+    title: `${NICK}, hay algo para ti`,
   },
 
   garden: {
-    title: 'Nuestro jardín',
+    title: `El jardín de ${NICK}`,
     hint: 'Toca la pantalla para sembrar flores',
     daysLabel: (days) => `Llevamos ${days} días juntos`,
     messages: [
-      'Te quiero',
+      `Te quiero, ${NICK}`,
+      `${NAME} ♡`,
+      'Florece, mi vida',
       'Eres mi lugar favorito',
       'Contigo todo florece',
       'Mi persona favorita',
@@ -38,6 +45,7 @@ export const config = {
       'Eres mi casualidad más bonita',
       'Te elijo cada día',
       'Me encanta tu sonrisa',
+      `Feliz cumple, ${NICK}`,
     ],
     flowersToContinue: 5,
   },
@@ -46,17 +54,19 @@ export const config = {
     title: 'Cada corazón guarda un recuerdo',
     hint: 'Tócalos todos',
     items: [
-      { photo: 'photos/1.jpg', title: 'Nuestra primera cita', date: '14 feb 2024', text: 'Estaba tan nervioso que casi no hablé, pero no podía dejar de mirarte.' },
-      { photo: 'photos/2.jpg', title: 'Ese viaje', date: 'mayo 2024', text: 'Nos perdimos, nos reímos y fue el mejor día del año.' },
-      { photo: 'photos/3.jpg', title: 'Tu risa', date: 'siempre', text: 'Si pudiera guardar un sonido para toda la vida, sería ese.' },
-      { photo: 'photos/4.jpg', title: 'Los días difíciles', date: '2025', text: 'Incluso ahí, estar contigo lo hacía más fácil.' },
-      { photo: 'photos/5.jpg', title: 'Hoy', date: 'tu cumpleaños', text: 'Y lo que nos falta por vivir. Lo mejor todavía no llega.' },
+      { photo: 'photos/1.webp', title: 'Nuestra primera cita', date: '14 feb 2024', text: 'Estaba tan nervioso que casi no hablé, pero no podía dejar de mirarte.' },
+      { photo: 'photos/2.webp', title: 'Ese viaje', date: 'mayo 2024', text: 'Nos perdimos, nos reímos y fue el mejor día del año.' },
+      { photo: 'photos/3.webp', title: 'Tu risa', date: 'siempre', text: 'Si pudiera guardar un sonido para toda la vida, sería ese.' },
+      { photo: 'photos/4.webp', title: 'Los días difíciles', date: '2025', text: 'Incluso ahí, estar contigo lo hacía más fácil.' },
+      { photo: 'photos/5.webp', title: 'Hoy', date: 'tu cumpleaños', text: 'Y lo que nos falta por vivir. Lo mejor todavía no llega.' },
     ],
   },
 
   rose: {
     title: 'Una rosa que nunca se marchita',
     text: 'Como lo que siento por ti.',
+    // "Charlotte" comes from Charles, which means "free".
+    note: `${NAME} significa «libre». Que florezcas siempre así, ${NICK}.`,
     hint: 'Desliza para girarla',
   },
 
@@ -71,9 +81,9 @@ export const config = {
 
   letter: {
     hold: 'Mantén presionado para abrir',
-    greeting: 'Mi amor:',
+    greeting: `Mi ${NICK}:`,
     paragraphs: [
-      'Hoy cumples 19 años, y no quería regalarte algo que se guarda en un cajón. Quería regalarte algo que pudieras abrir cada vez que me extrañes.',
+      `Hoy cumples 19 años, ${NAME}, y no quería regalarte algo que se guarda en un cajón. Quería regalarte algo que pudieras abrir cada vez que me extrañes.`,
       'Desde que llegaste, los días tienen otro color. Las cosas simples se volvieron mis favoritas: tu risa, tus mensajes, la forma en que me miras cuando crees que no me doy cuenta.',
       'Gracias por tu paciencia en los días difíciles, por celebrar conmigo los buenos y por hacerme sentir en casa sin importar dónde estemos.',
       'No sé todo lo que traerá este nuevo año, pero sé que quiero vivirlo contigo. Quiero verte cumplir cada sueño y estar ahí aplaudiendo más fuerte que nadie.',
@@ -85,7 +95,7 @@ export const config = {
   },
 
   finale: {
-    lines: ['Feliz cumpleaños', 'y quiero estar en cada uno de los que vienen'],
+    lines: [`Feliz cumpleaños, ${NAME}`, 'y quiero estar en cada uno de los que vienen'],
     tapHint: 'Toca el cielo',
     couponsTitle: 'Tus vales de cumpleaños',
     couponsHint: 'Toca cada uno para descubrirlo',
