@@ -67,18 +67,23 @@ export function mount(el, { config, music, next }) {
       <p class="script" style="opacity:1;animation:none">${L.greeting}</p>
       ${L.paragraphs.map((p, i) => `<p style="animation-delay:${0.8 + i * 1.4}s">${p}</p>`).join('')}
       <p class="signature" style="animation-delay:${0.8 + L.paragraphs.length * 1.4}s">${config.signature}</p>
-      <div class="finale">
+      <div class="letter__end">
         <p class="script" style="animation-delay:${1.6 + L.paragraphs.length * 1.4}s">${L.finale} 💗</p>
         <button type="button" class="btn" style="animation:rise-in .8s ${2.4 + L.paragraphs.length * 1.4}s both">${L.nextCta} <span aria-hidden="true">→</span></button>
       </div>`;
     paper.querySelector('.btn').addEventListener('click', next, { once: true });
     el.append(paper);
+    progress?.classList.add('is-hidden'); // the fixed progress bar would float over the text while scrolling
   }
 
+  const progress = document.querySelector('.progress');
   holdBtn.addEventListener('pointerdown', press);
   holdBtn.addEventListener('pointerup', release);
   holdBtn.addEventListener('pointercancel', release);
   holdBtn.addEventListener('contextmenu', (e) => e.preventDefault());
 
-  return () => cancelAnimationFrame(raf);
+  return () => {
+    cancelAnimationFrame(raf);
+    progress?.classList.remove('is-hidden');
+  };
 }

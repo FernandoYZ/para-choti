@@ -264,10 +264,15 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   animation: paper-in 0.9s cubic-bezier(.2, .8, .2, 1) both;
 }
 @keyframes paper-in { from { transform: translateY(60%) scale(0.6); opacity: 0; } }
-.paper .script { color: #a4133c; margin-bottom: 18px; }
-.paper p { font-family: 'Playfair', Georgia, serif; font-size: 1.08rem; line-height: 32px; margin-bottom: 16px; opacity: 0; animation: rise-in 0.8s ease forwards; }
+/* readable line length on wide screens; the letter stays full width on phones */
+.paper > * { max-width: 600px; margin-inline: auto; }
+.paper p { font-family: 'Playfair', Georgia, serif; font-size: 1.08rem; line-height: 32px; margin-bottom: 16px; opacity: 0; animation: reveal 0.8s ease forwards; }
+/* (0,2,0) beats ".paper p" (0,1,1), so the greeting keeps the script font size */
+.paper .script { font-family: 'Vibes', cursive; font-size: clamp(2.2rem, 11vw, 3.2rem); line-height: 1.1; color: #a4133c; margin-bottom: 18px; }
+/* explicit "to": animating toward the element's own opacity:0 would keep it invisible */
+@keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .paper .signature { text-align: right; font-family: 'Vibes', cursive; font-size: 2rem; color: #a4133c; }
-.paper .finale { text-align: center; margin-top: 28px; display: grid; gap: 16px; justify-items: center; }
+.paper .letter__end { text-align: center; margin-top: 28px; display: grid; gap: 16px; justify-items: center; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -311,3 +316,5 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .coupons__end { display: grid; gap: 6px; justify-items: center; margin-top: 6px; animation: rise-in 0.8s both; }
 .coupons__end[hidden] { display: none; }
 .link-btn { color: var(--muted); font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; padding: 8px; }
+.progress { transition: opacity 0.4s; }
+.progress.is-hidden { opacity: 0; }
