@@ -272,3 +272,42 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ── finale ───────────────────────────── */
+.finale { background: #080205; }
+.finale__line { opacity: 0; transform: translateY(10px); transition: opacity 1s ease, transform 1s ease; }
+.finale__line.is-in { opacity: 1; transform: none; }
+.finale__sub { font-size: clamp(1.5rem, 7vw, 2rem); max-width: 300px; text-align: center; }
+
+.coupons {
+  position: relative; z-index: 3; margin-top: auto; width: 100%; max-width: 380px;
+  display: grid; gap: 8px; justify-items: center;
+  animation: rise-in 0.9s cubic-bezier(.2, .8, .2, 1) both;
+}
+.coupons[hidden] { display: none; }
+.coupons__title { font-size: 1.35rem; }
+.coupons__list { display: grid; gap: 10px; width: 100%; margin-top: 4px; perspective: 900px; }
+.coupon { position: relative; height: 66px; width: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(.3, .7, .2, 1); }
+.coupon.is-flipped { transform: rotateX(180deg); }
+.coupon__face {
+  position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden;
+  display: flex; align-items: center; gap: 12px; padding: 0 18px;
+}
+.coupon__front {
+  background: linear-gradient(135deg, rgba(255, 77, 109, 0.22), rgba(255, 210, 122, 0.12));
+  box-shadow: inset 0 0 0 1px rgba(255, 210, 122, 0.45);
+  border: 0; font-weight: 600; letter-spacing: 0.06em; color: var(--gold);
+  background-image: radial-gradient(circle at 0 50%, transparent 9px, transparent 9px), linear-gradient(135deg, rgba(255, 77, 109, 0.22), rgba(255, 210, 122, 0.12));
+}
+.coupon__front b { font-size: 1.5rem; }
+.coupon__front i { margin-left: auto; font-style: normal; animation: pulse 1.6s ease-in-out infinite; }
+.coupon__back {
+  transform: rotateX(180deg); flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+  background: var(--cream); color: #3b0d1c; text-align: left;
+  border-left: 4px dashed var(--rose);
+}
+.coupon__back strong { font-family: 'Playfair', serif; font-size: 1rem; }
+.coupon__back small { font-size: 0.8rem; opacity: 0.8; }
+.coupons__end { display: grid; gap: 6px; justify-items: center; margin-top: 6px; animation: rise-in 0.8s both; }
+.coupons__end[hidden] { display: none; }
+.link-btn { color: var(--muted); font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; padding: 8px; }

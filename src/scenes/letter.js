@@ -5,7 +5,7 @@ import { heartBurst } from '../lib/fx.js';
 const HOLD_MS = 1200;
 const RING = 245; // circumference of the progress ring (r = 39)
 
-export function mount(el, { config, music, goTo }) {
+export function mount(el, { config, music, next }) {
   const L = config.letter;
   el.classList.add('letter');
   el.innerHTML = `
@@ -69,9 +69,9 @@ export function mount(el, { config, music, goTo }) {
       <p class="signature" style="animation-delay:${0.8 + L.paragraphs.length * 1.4}s">${config.signature}</p>
       <div class="finale">
         <p class="script" style="animation-delay:${1.6 + L.paragraphs.length * 1.4}s">${L.finale} 💗</p>
-        <button type="button" class="btn btn--ghost" style="color:#a4133c">${L.replay}</button>
+        <button type="button" class="btn" style="animation:rise-in .8s ${2.4 + L.paragraphs.length * 1.4}s both">${L.nextCta} <span aria-hidden="true">→</span></button>
       </div>`;
-    paper.querySelector('.btn').addEventListener('click', () => goTo(1));
+    paper.querySelector('.btn').addEventListener('click', next, { once: true });
     el.append(paper);
   }
 

@@ -8,6 +8,12 @@ Branch: feat/birthday-gift · Delivery: ask-on-risk (local only, no remote) · T
 - S3: "va correr en un S25, quisiera que no se ponga lento" — DPR cap 2, lazy-loaded 3D, one WebGL context at a time, RAF paused when hidden.
 - S4: All personal content (name, PIN, photos, memories, letter) lives in one config file so the user can personalize it. (assumption: copy for her in neutral Spanish)
 - S5: Blowing into the mic puts out the candles; tap fallback when mic is unavailable.
+- S6: "no era necesario la configuración de HTTPS" — remove dev HTTPS; production on Vercel provides HTTPS.
+- S7: "el PIN que sea 1912 porque esa fecha es su cumpleaños".
+- S8: "agrega además la canción de fondo So High School, yo te comparto el MP3" — songUrl wired to public/music; file pending from user.
+- S9: "Vas a configurarlo para que sea PWA, se va desplegar en Vercel".
+- S10: "sería bueno que tenga 19 velas JAJA, es que ella cumple 19 años".
+- S11: "Mejora el final, para que no solo diga 'Ver otra vez' sino haya un mejor final, te doy libertad creativa".
 
 ## Tasks
 - [x] T1 S2-S4 scaffold (Vite, config, router, styles, perf utils) — inline
@@ -15,6 +21,10 @@ Branch: feat/birthday-gift · Delivery: ask-on-risk (local only, no remote) · T
 - [x] T3 S1 scenes: lock, garden, memories, letter — inline
 - [x] T4 S1,S3,S5 3D scenes: rose (procedural), cake (glb + mic) — inline
 - [x] T5 build check + docs (README: personalize, compress photos, HTTPS for mic, deploy)
+- [x] T6 S6-S8 remove dev HTTPS, PIN 1912, song wiring — inline
+- [x] T7 S9 PWA (manifest, icons, service worker) for Vercel — inline
+- [x] T8 S10 19 procedural candles replacing the model's 8 — inline
+- [x] T9 S11 new finale scene — inline
 
 ## Log
 - L1 (2026-12-13): "Bro, acá hay varios repositorios que son detalles para su pareja, la verdad quiero que de todas estas inspiraciones hagas un detalle para mi enamorada. Es su cumpleaños y quisiera el mejor detalle de cada uno de eso, ¿qué opinas? Primera revisa los proyectos"
@@ -23,3 +33,8 @@ Branch: feat/birthday-gift · Delivery: ask-on-risk (local only, no remote) · T
 - L4: Evidence: vitest 10/10 (RED observed first: modules missing); vite build OK, entry JS 3.99 KB gzip, three chunk 178 KB gzip lazy; dev-only ?scene=N absent from dist.
 - L5: Visual check: headless Edge (swiftshader) screenshots of all 6 scenes in a 384x832 iframe. Found+fixed: rose cropped in portrait (camera fit by width), washed-out flames (toneMapped:false + glow), black screen if a scene mount throws (router fallback).
 - L6: Not verified: real mic blow on a physical S25, real photos. Next: user fills src/config.js + photos, tests on phone via `npm run dev` (HTTPS), then decides hosting.
+- L7 (2026-12-13): "Me gusta bastante, sabes que no era necesario la configuración de HTTPS, el PIN que sea 1912 porque esa fecha es su cumpleaños, agrega además la canción de fondo So High School, yo te comparto el MP3. Vas a configurarlo para que sea PWA, se va desplegar en Vercel por eso decía que no era necesario el HTTPS. El pastel me gusta bastante, sería bueno que tenga 19 velas JAJA, es que ella cumple 19 años. Mejora el final, para que no solo diga 'Ver otra vez' sino haya un mejor final, te doy libertad creativa"
+- L8: Tradeoff noted to user: without dev HTTPS the mic cannot be tested on the phone via LAN; test it on the Vercel deploy.
+- L9: Evidence T6-T9: vitest 14/14 (candle layout RED observed first); build OK, PWA precache 28 entries (2.5 MB, song not yet added); 19 candles and finale verified with real-time CDP screenshots at 384x832 (age particles → heart → coupons flipped → closing).
+- L10: Fixed during verification: crowded candles (spread over top tier), finale physics tied to frame rate (S25 is 120 Hz), resize not re-aiming particles, heart overlapping coupons.
+- L11: Pending: user copies public/music/so-high-school.mp3, fills config + photos, deploys on Vercel, tests real mic blow there.

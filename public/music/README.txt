@@ -1,1 +1,2 @@
-Optional: put an mp3 here and set songUrl in src/config.js (e.g. music/our-song.mp3).
+Copy the song here as so-high-school.mp3 (the path set in src/config.js -> songUrl).
+If it is missing, generated ambient music plays instead.

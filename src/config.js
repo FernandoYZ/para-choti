@@ -79,7 +79,22 @@ export const config = {
       'Feliz cumpleaños. Te amo.',
     ],
     finale: 'Te amo',
-    replay: 'Ver otra vez',
+    nextCta: 'Una última sorpresa',
+  },
+
+  finale: {
+    lines: ['Feliz cumpleaños', 'y quiero estar en cada uno de los que vienen'],
+    tapHint: 'Toca el cielo',
+    couponsTitle: 'Tus vales de cumpleaños',
+    couponsHint: 'Toca cada uno para descubrirlo',
+    coupons: [
+      { icon: '🌙', title: 'Vale por una cita sorpresa', text: 'Yo planeo todo. Tú solo tienes que llegar.' },
+      { icon: '🫂', title: 'Vale por un abrazo infinito', text: 'Canjeable cuando quieras. No vence nunca.' },
+      { icon: '🍰', title: 'Vale por tu comida favorita', text: 'Tú eliges el lugar, yo invito.' },
+    ],
+    redeem: 'Haz captura y mándamela para canjearlos 😉',
+    closing: (name) => `Te amo, ${name}`,
+    replay: 'Volver a empezar',
   },
 
   ui: {

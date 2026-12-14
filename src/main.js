@@ -11,6 +11,7 @@ const SCENES = [
   () => import('./scenes/rose.js'),
   () => import('./scenes/cake.js'),
   () => import('./scenes/letter.js'),
+  () => import('./scenes/finale.js'),
 ];
 const FADE_MS = 500;
 
