@@ -56,7 +56,15 @@ export class Music {
     this.playing = true;
 
     if (this.songUrl) {
-      this.audioEl ??= Object.assign(new Audio(this.songUrl), { loop: true, volume: 0.6 });
+      if (!this.audioEl) {
+        this.audioEl = Object.assign(new Audio(this.songUrl), { loop: true, volume: 0.6 });
+        // Missing or broken mp3: fall back to the generated music instead of silence.
+        this.audioEl.addEventListener('error', () => {
+          this.songUrl = '';
+          this.audioEl = null;
+          if (this.playing) this.#playChord();
+        }, { once: true });
+      }
       this.audioEl.play().catch(() => {});
     } else {
       this.#playChord();

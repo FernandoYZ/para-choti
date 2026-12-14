@@ -8,15 +8,15 @@ export const config = {
   signature: 'Tu enamorado',
 
   // Unlock code (digits only). Example: the day you met as DDMM.
-  pin: '1402',
-  pinHint: 'Pista: el día que nos conocimos (DDMM)',
+  pin: '1912',
+  pinHint: 'Pista: el día más especial del año (DDMM)',
 
   // Day you started dating (YYYY-MM-DD). Used for the "days together" counter.
   togetherSince: '2024-02-14',
 
   // Optional: put an mp3 in /public/music and set e.g. 'music/our-song.mp3'.
-  // Empty string = soft piano-like music generated in the browser (0 KB).
-  songUrl: '',
+  // Empty string (or a missing file) = soft ambient music generated in the browser.
+  songUrl: 'music/so-high-school.mp3',
 
   lock: {
     title: 'Hay algo para ti',
