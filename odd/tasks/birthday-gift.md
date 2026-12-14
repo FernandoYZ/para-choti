@@ -38,3 +38,4 @@ Branch: feat/birthday-gift · Delivery: ask-on-risk (local only, no remote) · T
 - L9: Evidence T6-T9: vitest 14/14 (candle layout RED observed first); build OK, PWA precache 28 entries (2.5 MB, song not yet added); 19 candles and finale verified with real-time CDP screenshots at 384x832 (age particles → heart → coupons flipped → closing).
 - L10: Fixed during verification: crowded candles (spread over top tier), finale physics tied to frame rate (S25 is 120 Hz), resize not re-aiming particles, heart overlapping coupons.
 - L11: Pending: user copies public/music/so-high-school.mp3, fills config + photos, deploys on Vercel, tests real mic blow there.
+- L12: Song added: public/music/so-high-school.mp3 (MP3 VBR 44.1 kHz, 50.4 s edit, 1.2 MB). Verified decode in Edge (loadedmetadata 50.4 s), served as audio/mpeg, included in SW precache (29 entries, 3.7 MB).
