@@ -39,3 +39,5 @@ Branch: feat/birthday-gift · Delivery: ask-on-risk (local only, no remote) · T
 - L10: Fixed during verification: crowded candles (spread over top tier), finale physics tied to frame rate (S25 is 120 Hz), resize not re-aiming particles, heart overlapping coupons.
 - L11: Pending: user copies public/music/so-high-school.mp3, fills config + photos, deploys on Vercel, tests real mic blow there.
 - L12: Song added: public/music/so-high-school.mp3 (MP3 VBR 44.1 kHz, 50.4 s edit, 1.2 MB). Verified decode in Edge (loadedmetadata 50.4 s), served as audio/mpeg, included in SW precache (29 entries, 3.7 MB).
+- L13 (2026-12-13): "¿Puedes agregar un efecto para que el inicio de la canción sea suave y luego esté en su volumen normal? así es más profesional"
+- L14: Song routed through a Web Audio GainNode (audio.volume is ignored on iOS): 3 s fade-in at start and on every loop, 2 s fade-out before looping, 0.5 s fades for mute and mic ducking. vitest 18/18 (RED observed first). Real Edge measurement: gain 0 -> 0.15 (1 s) -> 0.35 (2 s) -> 0.59 (3.2 s) -> 0.6, output RMS > 0.

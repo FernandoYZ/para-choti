@@ -10,12 +10,22 @@ const CHORDS = [
 ];
 const PAD_VOLUME = 0.07;
 
+// The song goes through a Web Audio gain node instead of audio.volume:
+// iOS ignores audio.volume, and gain ramps are sample-accurate on every phone.
+export const SONG_VOLUME = 0.6;
+export const SONG_FADE_IN = 3; // seconds, at the start and on every loop
+export const SONG_FADE_OUT = 2; // seconds, before the song loops
+const SOFT_FADE = 0.5; // seconds, for mute/unmute and ducking
+
 export class Music {
   constructor(songUrl) {
     this.songUrl = songUrl;
     this.ctx = null;
     this.master = null;
     this.audioEl = null;
+    this.songGain = null;
+    this.fadingOut = false;
+    this.pauseTimer = null;
     this.playing = false;
     this.ducked = false;
     this.chord = 0;
@@ -56,16 +66,10 @@ export class Music {
     this.playing = true;
 
     if (this.songUrl) {
-      if (!this.audioEl) {
-        this.audioEl = Object.assign(new Audio(this.songUrl), { loop: true, volume: 0.6 });
-        // Missing or broken mp3: fall back to the generated music instead of silence.
-        this.audioEl.addEventListener('error', () => {
-          this.songUrl = '';
-          this.audioEl = null;
-          if (this.playing) this.#playChord();
-        }, { once: true });
-      }
+      clearTimeout(this.pauseTimer);
+      this.#ensureSong();
       this.audioEl.play().catch(() => {});
+      this.#fadeInSong();
     } else {
       this.#playChord();
     }
@@ -75,7 +79,11 @@ export class Music {
   stop() {
     this.playing = false;
     clearTimeout(this.timer);
-    this.audioEl?.pause();
+    if (this.audioEl) {
+      this.#rampSong(0, SOFT_FADE);
+      clearTimeout(this.pauseTimer);
+      this.pauseTimer = setTimeout(() => this.audioEl?.pause(), SOFT_FADE * 1000);
+    }
     this.#emit();
   }
 
@@ -86,10 +94,60 @@ export class Music {
   /** Silence the music temporarily (e.g. while the mic listens for a blow). */
   duck(on) {
     this.ducked = on;
-    if (this.audioEl) this.audioEl.volume = on ? 0 : 0.6;
+    if (this.audioEl && this.playing) this.#rampSong(on ? 0 : SONG_VOLUME, SOFT_FADE);
     if (this.master) {
       this.master.gain.setTargetAtTime(on ? 0 : PAD_VOLUME, this.ctx.currentTime, 0.15);
     }
+  }
+
+  #ensureSong() {
+    if (this.audioEl) return;
+    const el = new Audio(this.songUrl);
+    el.preload = 'auto';
+    this.audioEl = el;
+    this.songGain = this.ctx.createGain();
+    this.songGain.gain.value = 0;
+    this.ctx.createMediaElementSource(el).connect(this.songGain).connect(this.ctx.destination);
+
+    // Missing or broken mp3: fall back to the generated music instead of silence.
+    el.addEventListener('error', () => {
+      this.songUrl = '';
+      this.audioEl = null;
+      if (this.playing) this.#playChord();
+    }, { once: true });
+
+    // Manual loop (instead of el.loop) so each lap fades out and back in.
+    el.addEventListener('timeupdate', () => {
+      if (this.fadingOut || !el.duration) return;
+      const left = el.duration - el.currentTime;
+      if (left <= SONG_FADE_OUT) {
+        this.fadingOut = true;
+        this.#rampSong(0, Math.max(0.05, left));
+      }
+    });
+    el.addEventListener('ended', () => {
+      if (!this.playing) return;
+      el.currentTime = 0;
+      el.play().catch(() => {});
+      this.#fadeInSong();
+    });
+  }
+
+  #fadeInSong() {
+    this.fadingOut = false;
+    const now = this.ctx.currentTime;
+    const g = this.songGain.gain;
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(0, now);
+    g.linearRampToValueAtTime(this.ducked ? 0 : SONG_VOLUME, now + SONG_FADE_IN);
+  }
+
+  #rampSong(target, seconds) {
+    const now = this.ctx.currentTime;
+    const g = this.songGain.gain;
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(g.value, now); // start from wherever the current ramp is
+    g.linearRampToValueAtTime(target, now + seconds);
   }
 
   #playChord() {
