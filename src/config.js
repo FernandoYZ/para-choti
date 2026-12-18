@@ -6,21 +6,22 @@
 // Her name lives here once; every text below uses these two.
 const NICK = 'Choti';
 const NAME = 'Charlotte';
+// Her new age: number of candles on the cake, the big number in the finale and the letter.
+const AGE = 19;
 
 export const config = {
   herName: NICK,
   herFullName: NAME,
   signature: 'Tu enamorado',
 
-  // Her new age: number of candles on the cake and the big number in the finale.
-  age: 19,
+  age: AGE,
 
   // Unlock code (digits only). Example: the day you met as DDMM.
   pin: '1912',
-  pinHint: 'Pista: el día más especial del año (DDMM)',
+  pinHint: 'Pista: el día más especial del año',
 
   // Day you started dating (YYYY-MM-DD). Used for the "days together" counter.
-  togetherSince: '2024-02-14',
+  togetherSince: '2026-07-12',
 
   // Optional: put an mp3 in /public/music and set e.g. 'music/our-song.mp3'.
   // Empty string (or a missing file) = soft ambient music generated in the browser.
@@ -54,10 +55,10 @@ export const config = {
     title: 'Cada corazón guarda un recuerdo',
     hint: 'Tócalos todos',
     items: [
-      { photo: 'photos/1.webp', title: 'Nuestra primera cita', date: '14 feb 2024', text: 'Estaba tan nervioso que casi no hablé, pero no podía dejar de mirarte.' },
-      { photo: 'photos/2.webp', title: 'Ese viaje', date: 'mayo 2024', text: 'Nos perdimos, nos reímos y fue el mejor día del año.' },
+      { photo: 'photos/1.webp', title: 'Nuestra primera cita', date: '10 agos 2026', text: 'Estaba tan nervioso que casi no hablé, pero no podía dejar de mirarte.' },
+      { photo: 'photos/2.webp', title: 'Esa salida', date: '16 agos 2024', text: 'Aunque estabas enfema he querido estar contigo y estar a tu lado aunque todo esté gris.' },
       { photo: 'photos/3.webp', title: 'Tu risa', date: 'siempre', text: 'Si pudiera guardar un sonido para toda la vida, sería ese.' },
-      { photo: 'photos/4.webp', title: 'Los días difíciles', date: '2025', text: 'Incluso ahí, estar contigo lo hacía más fácil.' },
+      { photo: 'photos/4.webp', title: 'Los días difíciles', date: 'Ahora y siempre', text: 'Incluso ahí, estar contigo lo hacía más fácil.' },
       { photo: 'photos/5.webp', title: 'Hoy', date: 'tu cumpleaños', text: 'Y lo que nos falta por vivir. Lo mejor todavía no llega.' },
     ],
   },
@@ -83,11 +84,11 @@ export const config = {
     hold: 'Mantén presionado para abrir',
     greeting: `Mi ${NICK}:`,
     paragraphs: [
-      `Hoy cumples 19 años, ${NAME}, y no quería regalarte algo que se guarda en un cajón. Quería regalarte algo que pudieras abrir cada vez que me extrañes.`,
+      `Hoy cumples ${AGE} años, ${NICK}, y no quería regalarte algo que se guarda en un cajón. Quería regalarte algo que pudieras abrir cada vez que me extrañes.`,
       'Desde que llegaste, los días tienen otro color. Las cosas simples se volvieron mis favoritas: tu risa, tus mensajes, la forma en que me miras cuando crees que no me doy cuenta.',
       'Gracias por tu paciencia en los días difíciles, por celebrar conmigo los buenos y por hacerme sentir en casa sin importar dónde estemos.',
       'No sé todo lo que traerá este nuevo año, pero sé que quiero vivirlo contigo. Quiero verte cumplir cada sueño y estar ahí aplaudiendo más fuerte que nadie.',
-      'Que tus 19 estén llenos de abrazos, de aventuras y de momentos que te hagan sonreír como sonríes cuando eres feliz de verdad. Te lo mereces todo.',
+      `Que tus ${AGE} estén llenos de abrazos, de aventuras y de momentos que te hagan sonreír como sonríes cuando eres feliz de verdad. Te lo mereces todo.`,
       'Feliz cumpleaños, mi vida.',
     ],
     finale: 'Te amo',
