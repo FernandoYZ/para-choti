@@ -60,6 +60,7 @@ export async function mount(el, { config, music, next }) {
   const smokeTex = radialTexture(THREE, '230,230,230');
   const glowTex = radialTexture(THREE, '255,150,60', 0.75);
   let alive = true;
+  let modelSettled = false; // loaded or failed: until then there is nothing to blow out
 
   stage.onResize((w, h) => {
     // keep the whole cake in frame on narrow portrait screens
@@ -102,6 +103,8 @@ export async function mount(el, { config, music, next }) {
       console.error('Cake model failed to load', err);
       const loading = host.querySelector('.loading');
       if (loading) loading.textContent = '🎂';
+    } finally {
+      modelSettled = true;
     }
   };
   loadModel();
@@ -175,6 +178,7 @@ export async function mount(el, { config, music, next }) {
   const litCount = () => flames.filter((f) => f.lit).length;
 
   function putOutOne() {
+    if (!modelSettled) return;
     const f = flames.find((x) => x.lit);
     if (!f) {
       if (!flames.length) celebrate(); // model without candles: never get stuck here
